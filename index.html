@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Trip AI - PRD 발표자료</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#fff;color:#0F172A;}
+:root{--primary:#2563EB;--text:#0F172A;--sub:#475569;--card:#F8FAFC;--border:#E2E8F0;--shadow:0 2px 12px rgba(0,0,0,0.06);}
+
+.slider{display:flex;height:100vh;width:100vw;transition:transform 0.5s cubic-bezier(.4,0,.2,1);}
+.slide{min-width:100vw;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 8vw 80px;overflow-y:auto;}
+
+/* NAV */
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:100;background:var(--primary);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.7;transition:opacity .2s;}
+.nav-btn:hover{opacity:1;}
+#prevBtn{left:18px;}
+#nextBtn{right:18px;}
+.indicator{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);padding:8px 20px;border-radius:20px;font-size:14px;color:var(--sub);box-shadow:var(--shadow);border:1px solid var(--border);}
+.indicator strong{color:var(--primary);}
+
+/* TYPOGRAPHY */
+.slide h1{font-size:clamp(28px,4vw,48px);font-weight:800;color:var(--text);margin-bottom:12px;text-align:center;line-height:1.3;}
+.slide h2{font-size:clamp(22px,3vw,36px);font-weight:700;color:var(--text);margin-bottom:8px;text-align:center;line-height:1.3;}
+.slide h3{font-size:clamp(16px,2vw,22px);font-weight:600;color:var(--primary);margin-bottom:6px;}
+.slide p,.slide li{font-size:clamp(14px,1.4vw,18px);line-height:1.7;color:var(--sub);}
+.slide .label{font-size:13px;font-weight:600;color:var(--primary);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+
+/* CARDS */
+.card-grid{display:grid;gap:16px;width:100%;max-width:1000px;margin-top:20px;}
+.card-grid.cols2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.card-grid.cols3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;box-shadow:var(--shadow);}
+.card .icon{font-size:28px;margin-bottom:10px;}
+.card h3{margin-bottom:8px;color:var(--text);}
+.card p{font-size:14px;color:var(--sub);line-height:1.6;}
+
+/* TABLE */
+.tbl{width:100%;max-width:900px;border-collapse:collapse;margin-top:16px;font-size:clamp(13px,1.2vw,15px);}
+.tbl th{background:var(--primary);color:#fff;padding:12px 16px;text-align:left;font-weight:600;}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--border);}
+.tbl tr:nth-child(even) td{background:var(--card);}
+
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:20px;justify-content:center;}
+.flow-step{background:var(--primary);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600;font-size:clamp(13px,1.2vw,16px);}
+.flow-arrow{color:var(--primary);font-size:22px;font-weight:700;}
+
+/* SITEMAP */
+.sitemap{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;}
+.sitemap-root{background:var(--primary);color:#fff;padding:14px 36px;border-radius:12px;font-weight:700;font-size:18px;}
+.sitemap-branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.sitemap-branch{background:var(--card);border:2px solid var(--primary);border-radius:10px;padding:12px 20px;font-weight:600;color:var(--primary);font-size:14px;}
+.sitemap-line{width:2px;height:20px;background:var(--primary);}
+
+/* LIST */
+.bullet-list{list-style:none;max-width:700px;width:100%;margin-top:16px;}
+.bullet-list li{padding:10px 0 10px 28px;position:relative;font-size:clamp(14px,1.3vw,17px);color:var(--sub);border-bottom:1px solid var(--border);}
+.bullet-list li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:10px;height:10px;background:var(--primary);border-radius:50%;}
+
+/* COVER */
+.cover-title{font-size:clamp(36px,6vw,64px);font-weight:900;color:var(--primary);margin-bottom:8px;text-align:center;letter-spacing:-1px;}
+.cover-sub{font-size:clamp(16px,2vw,24px);color:var(--sub);margin-bottom:28px;text-align:center;font-weight:400;}
+.cover-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.cover-tag{background:var(--card);border:1px solid var(--border);padding:8px 18px;border-radius:20px;font-size:14px;color:var(--primary);font-weight:600;}
+
+/* FINAL */
+.final-msg{font-size:clamp(22px,3.5vw,42px);font-weight:800;color:var(--primary);text-align:center;line-height:1.5;max-width:800px;}
+.final-sub{font-size:clamp(14px,1.6vw,20px);color:var(--sub);margin-top:16px;text-align:center;}
+
+/* VALUES */
+.value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;width:100%;max-width:900px;margin-top:20px;}
+.value-item{text-align:center;padding:18px 12px;background:var(--card);border-radius:10px;border:1px solid var(--border);}
+.value-item .vi{font-size:26px;margin-bottom:8px;}
+.value-item span{font-size:14px;font-weight:600;color:var(--text);}
+
+/* MVP */
+.mvp-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:800px;margin-top:20px;}
+.mvp-box{padding:24px;border-radius:12px;border:1px solid var(--border);}
+.mvp-box.inc{background:#EFF6FF;border-color:#93C5FD;}
+.mvp-box.exc{background:#FFF7ED;border-color:#FDBA74;}
+.mvp-box h3{margin-bottom:12px;}
+.mvp-box ul{list-style:none;padding:0;}
+.mvp-box ul li{padding:6px 0;font-size:14px;color:var(--sub);}
+.mvp-box ul li::before{content:'• ';color:var(--primary);font-weight:700;}
+.mvp-box.exc ul li::before{color:#F97316;}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:800px;width:100%;margin-top:20px;}
+.kpi-card{text-align:center;padding:20px 14px;background:var(--card);border-radius:12px;border:1px solid var(--border);}
+.kpi-card .ki{font-size:28px;margin-bottom:8px;}
+.kpi-card span{font-size:14px;font-weight:600;color:var(--text);}
+
+/* BIZ */
+.biz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:900px;width:100%;margin-top:20px;}
+.biz-card{padding:22px;background:var(--card);border-radius:12px;border:1px solid var(--border);text-align:center;}
+.biz-card .bi{font-size:30px;margin-bottom:8px;}
+.biz-card h3{font-size:16px;color:var(--text);margin-bottom:6px;}
+.biz-card p{font-size:13px;color:var(--sub);}
+
+/* DEV */
+.dev-list{display:flex;flex-direction:column;gap:12px;max-width:700px;width:100%;margin-top:20px;}
+.dev-item{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--card);border-radius:10px;border:1px solid var(--border);}
+.dev-num{width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;}
+.dev-item span{font-size:15px;color:var(--text);font-weight:500;}
+
+/* EXPAND */
+.expand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:800px;width:100%;margin-top:20px;}
+.expand-card{padding:24px;background:var(--card);border-radius:12px;border:1px solid var(--border);text-align:center;}
+.expand-card .ei{font-size:30px;margin-bottom:10px;}
+.expand-card h3{font-size:15px;color:var(--text);margin-bottom:4px;}
+.expand-card p{font-size:13px;color:var(--sub);}
+
+/* TARGET */
+.target-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px;width:100%;margin-top:20px;}
+.target-box{padding:24px;border-radius:12px;border:1px solid var(--border);background:var(--card);}
+.target-box h3{margin-bottom:12px;font-size:17px;}
+.target-box ul{list-style:none;padding:0;}
+.target-box ul li{padding:6px 0;font-size:14px;color:var(--sub);}
+.target-box ul li::before{content:'✓ ';color:var(--primary);font-weight:700;}
+
+@media(max-width:600px){
+  .slide{padding:40px 6vw 80px;}
+  .nav-btn{width:36px;height:36px;font-size:16px;}
+  #prevBtn{left:8px;}
+  #nextBtn{right:8px;}
+  .target-cols,.mvp-cols{grid-template-columns:1fr;}
+  .tbl{font-size:12px;}
+  .tbl th,.tbl td{padding:8px 10px;}
+}
+</style>
+</head>
+<body>
+
+<button class="nav-btn" id="prevBtn" onclick="go(-1)">&#8249;</button>
+<button class="nav-btn" id="nextBtn" onclick="go(1)">&#8250;</button>
+<div class="indicator"><strong id="cur">1</strong> / <span id="tot">21</span></div>
+
+<div class="slider" id="slider">
+
+<!-- 1. 표지 -->
+<div class="slide">
+  <div class="label">PRD Presentation</div>
+  <div class="cover-title">K-Trip AI</div>
+  <div class="cover-sub">외국인 대상 한국 여행 추천 및 일정 설계 웹 플랫폼</div>
+  <div class="cover-tags">
+    <span class="cover-tag">AI 맞춤 일정</span>
+    <span class="cover-tag">로컬 체험</span>
+    <span class="cover-tag">특산물 연계</span>
+    <span class="cover-tag">실행형 플랫폼</span>
+    <span class="cover-tag">외국인 친화</span>
+  </div>
+</div>
+
+<!-- 2. 제품 개요 -->
+<div class="slide">
+  <div class="label">Product Overview</div>
+  <h2>제품 개요</h2>
+  <p style="max-width:700px;text-align:center;margin:12px 0 24px;">K-Trip AI는 한국을 방문하거나 거주하는 외국인을 위한<br>웹 기반 여행 추천 플랫폼입니다.</p>
+  <div class="value-grid">
+    <div class="value-item"><div class="vi">🔗</div><span>탐색에서 실행까지<br>한 번에 연결</span></div>
+    <div class="value-item"><div class="vi">🤖</div><span>AI 기반<br>맞춤형 일정 추천</span></div>
+    <div class="value-item"><div class="vi">🎭</div><span>로컬 체험 및<br>소모임 연결</span></div>
+    <div class="value-item"><div class="vi">🎁</div><span>지역 특산물 및<br>기념품 연계</span></div>
+    <div class="value-item"><div class="vi">🌍</div><span>외국인 친화적<br>여행 경험 제공</span></div>
+  </div>
+</div>
+
+<!-- 3. 타겟 사용자 -->
+<div class="slide">
+  <div class="label">Target Users</div>
+  <h2>타겟 사용자</h2>
+  <div class="target-cols">
+    <div class="target-box">
+      <h3 style="color:var(--primary);">주요 타겟</h3>
+      <ul>
+        <li>한국을 방문한 외국인 관광객</li>
+        <li>20~40대 자유여행 선호 사용자</li>
+        <li>K-문화에 관심 있는 사용자</li>
+      </ul>
+    </div>
+    <div class="target-box">
+      <h3 style="color:#F97316;">보조 타겟</h3>
+      <ul>
+        <li>한국에 거주 중인 외국인</li>
+        <li>유학생 및 직장인</li>
+        <li>혼자 여행하는 사용자</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4. 문제 정의 -->
+<div class="slide">
+  <div class="label">Problem</div>
+  <h2>문제 정의</h2>
+  <p style="text-align:center;margin-bottom:20px;">현재 외국인 관광객이 겪는 핵심 문제</p>
+  <ul class="bullet-list">
+    <li>여행 정보가 여러 플랫폼에 분산되어 있다</li>
+    <li>관광지, 맛집, 카페, 쇼핑 정보를 각각 따로 찾아야 한다</li>
+    <li>일정 구성에 대한 기준이 없어 계획이 어렵다</li>
+    <li>로컬 체험 및 소모임 정보를 찾기 어렵다</li>
+    <li>기존 서비스는 정보 제공에 그치고 실행까지 이어지지 않는다</li>
+  </ul>
+</div>
+
+<!-- 5. 해결 방안 -->
+<div class="slide">
+  <div class="label">Solution</div>
+  <h2>해결 방안</h2>
+  <div class="card-grid cols2" style="margin-top:20px;">
+    <div class="card"><div class="icon">📦</div><h3>여행 정보 통합 제공</h3><p>관광지, 맛집, 카페, 쇼핑 정보를 하나의 플랫폼에서 탐색</p></div>
+    <div class="card"><div class="icon">📅</div><h3>여행 기간 기반 일정 자동 생성</h3><p>AI가 여행 기간과 선호에 맞춰 최적 일정을 설계</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>체험 및 소모임 연결</h3><p>로컬 체험, 액티비티, 소모임 정보를 발견하고 참여</p></div>
+    <div class="card"><div class="icon">🛍️</div><h3>지역 특산물 및 기념품 추천</h3><p>방문 지역의 특산물과 기념품을 탐색하고 구매 연결</p></div>
+    <div class="card"><div class="icon">💬</div><h3>AI 챗봇 개인화 설계</h3><p>자연어 기반 대화로 여행을 맞춤 설계</p></div>
+  </div>
+</div>
+
+<!-- 6. 핵심 기능 요약 -->
+<div class="slide">
+  <div class="label">Core Features</div>
+  <h2>핵심 기능 요약</h2>
+  <div class="card-grid cols3" style="margin-top:20px;">
+    <div class="card" style="text-align:center;"><div class="icon">🔍</div><h3>여행 탐색</h3><p>지역별 관광지·맛집·카페 탐색</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">🗓️</div><h3>일정 생성</h3><p>AI 기반 Day별 자동 일정 생성</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">🎯</div><h3>체험·소모임</h3><p>로컬 체험 및 모임 참여</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">🎁</div><h3>특산물·기념품</h3><p>지역 기반 상품 추천 및 구매</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">🤖</div><h3>AI 챗봇</h3><p>자연어 여행 상담 및 추천</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">👤</div><h3>마이페이지</h3><p>일정·체험·관심 목록 관리</p></div>
+  </div>
+</div>
+
+<!-- 7. 여행 탐색 기능 -->
+<div class="slide">
+  <div class="label">Explore</div>
+  <h2>여행 탐색 기능</h2>
+  <div class="card-grid cols2" style="margin-top:20px;">
+    <div class="card"><div class="icon">🗺️</div><h3>지역별 여행지 탐색</h3><p>서울, 부산, 제주 등 지역 단위 여행지 브라우징</p></div>
+    <div class="card"><div class="icon">🏷️</div><h3>카테고리 필터</h3><p>관광지, 맛집, 카페 등 카테고리별 탐색</p></div>
+    <div class="card"><div class="icon">📋</div><h3>상세 정보 제공</h3><p>설명, 위치, 리뷰 등 풍부한 정보 확인</p></div>
+    <div class="card"><div class="icon">➕</div><h3>일정에 추가</h3><p>마음에 드는 장소를 바로 일정에 추가</p></div>
+  </div>
+</div>
+
+<!-- 8. 일정 생성 기능 -->
+<div class="slide">
+  <div class="label">Planner</div>
+  <h2>일정 생성 기능</h2>
+  <div class="card-grid cols2" style="margin-top:20px;">
+    <div class="card"><div class="icon">📝</div><h3>여행 정보 입력</h3><p>여행 기간, 지역, 스타일을 입력하여 시작</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>Day 단위 자동 생성</h3><p>AI가 일자별 최적 일정을 자동 배치</p></div>
+    <div class="card"><div class="icon">🎭</div><h3>체험·특산물 추천 포함</h3><p>일정 내에 체험과 특산물 추천을 함께 제공</p></div>
+    <div class="card"><div class="icon">✏️</div><h3>일정 수정 및 편집</h3><p>생성된 일정을 사용자가 자유롭게 수정 가능</p></div>
+  </div>
+</div>
+
+<!-- 9. 체험 및 소모임 기능 -->
+<div class="slide">
+  <div class="label">Experience</div>
+  <h2>체험 및 소모임 기능</h2>
+  <div class="card-grid cols3" style="margin-top:20px;">
+    <div class="card" style="text-align:center;"><div class="icon">🎨</div><h3>로컬 체험</h3><p>지역 고유의 문화·공예·요리 체험 제공</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">🏃</div><h3>액티비티</h3><p>아웃도어·스포츠·투어 액티비티 참여</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">👥</div><h3>소모임</h3><p>관심사 기반 소규모 모임 매칭</p></div>
+  </div>
+  <div class="card" style="margin-top:16px;max-width:600px;width:100%;text-align:center;">
+    <h3>필터 기능</h3>
+    <p>날짜, 지역, 관심사 기반으로 원하는 체험을 빠르게 탐색하고 상세 정보 확인 후 참여</p>
+  </div>
+</div>
+
+<!-- 10. 특산물 및 기념품 기능 -->
+<div class="slide">
+  <div class="label">Shop</div>
+  <h2>특산물 및 기념품 기능</h2>
+  <div class="card-grid cols3" style="margin-top:20px;">
+    <div class="card" style="text-align:center;"><div class="icon">📍</div><h3>지역 기반 추천</h3><p>방문 지역의 대표 특산물을 자동 추천</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">📦</div><h3>상품 정보 제공</h3><p>상품 설명, 가격, 후기 등 상세 정보 확인</p></div>
+    <div class="card" style="text-align:center;"><div class="icon">🛒</div><h3>구매 연결</h3><p>외부 쇼핑몰 또는 직접 구매 페이지로 연결</p></div>
+  </div>
+</div>
+
+<!-- 11. AI 챗봇 기능 -->
+<div class="slide">
+  <div class="label">AI Planner</div>
+  <h2>AI 챗봇 기능</h2>
+  <div class="card" style="max-width:600px;width:100%;margin-top:20px;padding:30px;">
+    <div style="text-align:center;font-size:40px;margin-bottom:16px;">💬</div>
+    <h3 style="text-align:center;margin-bottom:16px;">자연어 기반 여행 상담</h3>
+    <ul style="list-style:none;padding:0;">
+      <li style="padding:10px 0;border-bottom:1px solid var(--border);color:var(--sub);">✦ 자연어로 여행 관련 질문 및 상담</li>
+      <li style="padding:10px 0;border-bottom:1px solid var(--border);color:var(--sub);">✦ AI 기반 일정 추천 및 수정 지원</li>
+      <li style="padding:10px 0;border-bottom:1px solid var(--border);color:var(--sub);">✦ 체험 및 장소 맞춤 추천</li>
+      <li style="padding:10px 0;color:var(--sub);">✦ 사용자 선호에 따른 개인화 대화</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 12. 정보 구조(사이트맵) -->
+<div class="slide">
+  <div class="label">Sitemap</div>
+  <h2>정보 구조 (사이트맵)</h2>
+  <div class="sitemap">
+    <div class="sitemap-root">K-Trip AI</div>
+    <div class="sitemap-line"></div>
+    <div class="sitemap-branches">
+      <div class="sitemap-branch">🏠 홈</div>
+      <div class="sitemap-branch">🔍 여행 탐색</div>
+      <div class="sitemap-branch">🗓️ 일정 생성</div>
+      <div class="sitemap-branch">🎯 체험/소모임</div>
+      <div class="sitemap-branch">🎁 특산물/기념품</div>
+      <div class="sitemap-branch">💬 AI 챗봇</div>
+      <div class="sitemap-branch">👤 마이페이지</div>
+    </div>
+  </div>
+</div>
+
+<!-- 13. 사용자 흐름 -->
+<div class="slide">
+  <div class="label">User Flow</div>
+  <h2>사용자 흐름</h2>
+  <div class="flow">
+    <div class="flow-step">🏠 홈</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">🔍 여행 탐색</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">➕ 일정에 추가</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">🗓️ 일정 생성</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">🎯 체험 추가</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">🎁 특산물 확인</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">👤 마이페이지</div>
+  </div>
+  <p style="margin-top:24px;text-align:center;max-width:600px;">탐색부터 일정 완성, 체험 참여, 구매까지<br>하나의 흐름으로 이어지는 사용자 여정</p>
+</div>
+
+<!-- 14. VisitKorea 대비 차별화 -->
+<div class="slide">
+  <div class="label">Differentiation</div>
+  <h2>VisitKorea 대비 차별화</h2>
+  <table class="tbl">
+    <thead>
+      <tr><th>비교 항목</th><th>VisitKorea</th><th>K-Trip AI</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>서비스 방향</td><td>관광 정보 제공 중심</td><td>실행 중심 서비스</td></tr>
+      <tr><td>일정 기능</td><td>없음</td><td>AI 기반 개인화 일정 생성</td></tr>
+      <tr><td>체험/소모임</td><td>제한적</td><td>로컬 체험 및 소모임 연결</td></tr>
+      <tr><td>커머스 연결</td><td>없음</td><td>특산물·기념품 구매 연계</td></tr>
+      <tr><td>사용자 설계</td><td>정보 나열 방식</td><td>사용자 여정 중심 설계</td></tr>
+      <tr><td>AI 활용</td><td>없음</td><td>AI 챗봇 기반 맞춤 상담</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 15. 비즈니스 모델 -->
+<div class="slide">
+  <div class="label">Business Model</div>
+  <h2>비즈니스 모델</h2>
+  <div class="biz-grid">
+    <div class="biz-card"><div class="bi">💰</div><h3>체험 예약 수수료</h3><p>체험 및 액티비티 예약 시 중개 수수료</p></div>
+    <div class="biz-card"><div class="bi">🛍️</div><h3>특산물 판매 연계</h3><p>지역 특산물 구매 연결 수수료</p></div>
+    <div class="biz-card"><div class="bi">📢</div><h3>광고 및 제휴</h3><p>지역 관광청·업체 광고 및 제휴 수익</p></div>
+    <div class="biz-card"><div class="bi">⭐</div><h3>프리미엄 서비스</h3><p>고급 AI 일정 설계, 추가 기능 유료 제공</p></div>
+  </div>
+</div>
+
+<!-- 16. KPI -->
+<div class="slide">
+  <div class="label">KPI</div>
+  <h2>핵심 성과 지표 (KPI)</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="ki">👥</div><span>월간<br>사용자 수</span></div>
+    <div class="kpi-card"><div class="ki">📅</div><span>일정<br>생성 수</span></div>
+    <div class="kpi-card"><div class="ki">🎯</div><span>체험<br>참여율</span></div>
+    <div class="kpi-card"><div class="ki">🛒</div><span>구매<br>전환율</span></div>
+    <div class="kpi-card"><div class="ki">⏱️</div><span>평균<br>체류 시간</span></div>
+  </div>
+</div>
+
+<!-- 17. MVP 범위 -->
+<div class="slide">
+  <div class="label">MVP Scope</div>
+  <h2>MVP 범위</h2>
+  <div class="mvp-cols">
+    <div class="mvp-box inc">
+      <h3 style="color:var(--primary);">포함 기능</h3>
+      <ul>
+        <li>여행 탐색</li>
+        <li>일정 생성</li>
+        <li>체험 목록 (일부 지역)</li>
+        <li>기본 챗봇 기능</li>
+      </ul>
+    </div>
+    <div class="mvp-box exc">
+      <h3 style="color:#F97316;">제외 기능</h3>
+      <ul>
+        <li>결제 시스템</li>
+        <li>배송 시스템</li>
+        <li>사용자 생성 모임</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 18. 팀 구성 및 역할 분담 -->
+<div class="slide">
+  <div class="label">Team</div>
+  <h2>팀 구성 및 역할 분담</h2>
+  <p style="text-align:center;margin-bottom:16px;">총 8명 구성 · 기능 단위 병렬 협업 체제</p>
+  <table class="tbl">
+    <thead>
+      <tr><th>역할</th><th>인원</th><th>담당 업무</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>팀 리더</td><td>1명</td><td>일정 관리 및 커뮤니케이션 총괄</td></tr>
+      <tr><td>기획 리드</td><td>1명</td><td>서비스 구조 설계 및 PRD 작성</td></tr>
+      <tr><td>기획 지원</td><td>1명</td><td>기능 정의 및 문서 정리</td></tr>
+      <tr><td>개발 팀 A</td><td>2명</td><td>여행 탐색 기능 개발</td></tr>
+      <tr><td>개발 팀 B</td><td>2명</td><td>일정 생성 기능 개발</td></tr>
+      <tr><td>개발 팀 C</td><td>2명</td><td>체험 및 쇼핑 기능 개발</td></tr>
+      <tr><td>AI 담당</td><td>1명</td><td>챗봇 및 추천 로직 기획·구현 지원</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 19. 개발 전략 -->
+<div class="slide">
+  <div class="label">Dev Strategy</div>
+  <h2>개발 전략</h2>
+  <div class="dev-list">
+    <div class="dev-item"><div class="dev-num">1</div><span>기능 단위 분리 개발</span></div>
+    <div class="dev-item"><div class="dev-num">2</div><span>병렬 작업 구조로 효율 극대화</span></div>
+    <div class="dev-item"><div class="dev-num">3</div><span>공통 데이터 구조 정의</span></div>
+    <div class="dev-item"><div class="dev-num">4</div><span>핵심 기능 중심 MVP 개발</span></div>
+    <div class="dev-item"><div class="dev-num">5</div><span>서비스 중심 축: 일정 생성(Planner)</span></div>
+  </div>
+</div>
+
+<!-- 20. 향후 확장 -->
+<div class="slide">
+  <div class="label">Future Plans</div>
+  <h2>향후 확장</h2>
+  <div class="expand-grid">
+    <div class="expand-card"><div class="ei">🌐</div><h3>실시간 번역 기능</h3><p>다국어 실시간 번역으로 언어 장벽 해소</p></div>
+    <div class="expand-card"><div class="ei">🤝</div><h3>사용자 간 매칭</h3><p>관심사 기반 여행 동행 매칭 기능</p></div>
+    <div class="expand-card"><div class="ei">🎙️</div><h3>음성 기반 AI 가이드</h3><p>현장에서 활용 가능한 음성 관광 가이드</p></div>
+    <div class="expand-card"><div class="ei">💬</div><h3>커뮤니티 기능</h3><p>여행 후기 공유 및 사용자 커뮤니티</p></div>
+  </div>
+</div>
+
+<!-- 21. 한 줄 요약 -->
+<div class="slide">
+  <div class="final-msg">K-Trip AI는<br>단순한 여행 정보 제공이 아니라<br>계획부터 경험, 소비까지 연결하는<br>실행형 여행 플랫폼입니다.</div>
+  <div class="final-sub">탐색 → 일정 → 체험 → 구매, 하나의 흐름으로.</div>
+  <div style="margin-top:32px;color:var(--primary);font-weight:700;font-size:18px;">감사합니다.</div>
+</div>
+
+</div>
+
+<script>
+let cur=0;
+const slider=document.getElementById('slider');
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+document.getElementById('tot').textContent=total;
+
+function go(d){
+  cur=Math.max(0,Math.min(total-1,cur+d));
+  slider.style.transform='translateX(-'+cur*100+'vw)';
+  document.getElementById('cur').textContent=cur+1;
+  document.getElementById('prevBtn').style.opacity=cur===0?'0.3':'0.7';
+  document.getElementById('nextBtn').style.opacity=cur===total-1?'0.3':'0.7';
+}
+go(0);
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+});
+
+let tx=0,ty=0;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;});
+document.addEventListener('touchend',function(e){
+  let dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50){dx<0?go(1):go(-1);}
+});
+</script>
+</body>
+</html>
